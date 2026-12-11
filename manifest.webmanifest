@@ -1,0 +1,19 @@
+{
+  "name": "لوح — سبورة الدروس",
+  "short_name": "لوح",
+  "description": "سبورة ذكية للدروس: صفحات مسطرة، قلم وكيبورد، حفظ لكل صفحة، وتصدير كتيّب PDF.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF6E9",
+  "theme_color": "#2B1F3B",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

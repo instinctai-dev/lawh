@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوح — سبورة الدروس</title>
+<meta name="description" content="سبورة ذكية للدروس: صفحات مسطرة، قلم وكيبورد، حفظ لكل صفحة، وتصدير كتيّب PDF.">
+<meta name="theme-color" content="#2B1F3B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.2L15.4 5.4a1.6 1.6 0 0 1 2.3 0l1.9 1.9a1.6 1.6 0 0 1 0 2.3L9.2 19 5 20z"/><path d="M13.6 7.2l3.2 3.2"/></symbol>
+  <symbol id="i-hl" viewBox="0 0 24 24"><path d="M6 14l7.6-7.6 4 4L10 18H6z"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 19H19"/><path d="M4.8 15.2l7.9-7.9a1.7 1.7 0 0 1 2.4 0l2.6 2.6a1.7 1.7 0 0 1 0 2.4L12 19H8.3z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5"/><path d="M12 5v14"/><path d="M9 19h6"/></symbol>
+  <symbol id="i-thick" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M8.6 8.2L12 11.6l3.4-3.4"/><rect x="3.4" y="14.4" width="17.2" height="5.2" rx="2.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 11l5 4"/><path d="M4.6 11H14a6 6 0 0 1 0 12h-2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 4-5 4"/><path d="M19.4 11H10a6 6 0 0 0 0 12h2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 18.5h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6"/><path d="M3 12h13"/><path d="M20 5v14"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M5 4h14v16l-7-3.4L5 20z"/><path d="M9.5 10.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4"/><circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9 7V4.6h6V7"/><path d="M6.5 7l.9 12.4h9.2L17.5 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M9 11V5.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M12.2 11V9.4a1.6 1.6 0 0 1 3.2 0V12"/><path d="M15.4 11.4a1.6 1.6 0 0 1 3.2 0v3.3c0 3.5-2.4 5.9-5.9 5.9-2.4 0-3.9-1-5-3l-1.6-2.9a1.5 1.5 0 0 1 2.5-1.6L9 14.6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.4 5 8 4.4 4.5 4.6v13.2c3.5-.2 5.9.4 7.5 1.9 1.6-1.5 4-2.1 7.5-1.9V4.6C16 4.4 13.6 5 12 6.5z"/><path d="M12 6.5v13.2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3"/><path d="M12 21v-9.5"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============ LIBRARY ============ -->
+  <section id="library" class="screen screen-library">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 16h18M11 22h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="29" r="3.4" fill="var(--red)"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="appName">لوح</h1>
+          <p class="tagline" data-i18n="tagline">سبورة الدروس الذكية</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="langBtn" class="ghost small" type="button" aria-label="Switch language">EN</button>
+        <button id="newLessonBtn" class="primary" type="button">
+          <svg class="i"><use href="#i-plus"/></svg><span data-i18n="newLesson">درس جديد</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="lib-body">
+      <div id="resumeCard" class="resume-card hidden">
+        <div class="resume-thumb" id="resumeThumb"></div>
+        <div class="resume-info">
+          <span class="eyebrow" data-i18n="pickUp">متابعة من حيث توقفت</span>
+          <h2 id="resumeTitle"></h2>
+          <p id="resumeMeta" class="muted"></p>
+        </div>
+        <button id="resumeBtn" class="primary" type="button" data-i18n="resume">استئناف</button>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="myLessons">دروسي</h2>
+        <span id="lessonCount" class="count-pill"></span>
+      </div>
+
+      <div id="lessonGrid" class="lesson-grid"></div>
+
+      <div id="emptyState" class="empty hidden">
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><rect x="14" y="18" width="92" height="80" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 44h64M28 58h64M28 72h40" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M40 88c10-22 22-30 34-24" stroke="var(--blue)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <h3 data-i18n="emptyTitle">لا يوجد درس بعد</h3>
+        <p class="muted" data-i18n="emptyBody">ابدأ درسًا، حدّد عدد صفحاته، واكتب باللمس أو الكيبورد.</p>
+        <button class="primary" id="emptyNewBtn" type="button">
+          <svg class="i"><use href="#i-plus"/></svg><span data-i18n="newLesson">درس جديد</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDITOR ============ -->
+  <section id="editor" class="screen screen-editor hidden">
+    <header class="editor-top">
+      <button id="backBtn" class="icon-btn" type="button" data-i18n-title="backToLessons" aria-label="Back">
+        <svg class="i"><use href="#i-back"/></svg>
+      </button>
+      <div class="lesson-meta">
+        <input id="lessonTitle" class="title-input" type="text" maxlength="60" aria-label="Lesson title">
+        <div class="meta-row">
+          <span id="progressChip" class="chip-mini"></span>
+          <span id="saveState" class="save-state" data-i18n="savedAll">محفوظ</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="fingerBtn" class="ghost small" type="button" aria-pressed="false">
+          <svg class="i"><use href="#i-finger"/></svg><span data-i18n="fingerDraw">إصبع: رسم</span>
+        </button>
+        <button id="exportBtn" class="primary" type="button">
+          <svg class="i"><use href="#i-export"/></svg><span data-i18n="export">تصدير</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="editor-body">
+      <aside class="tool-rail" id="toolRail">
+        <div class="rail-group" role="toolbar" aria-label="Tools">
+          <button class="tool" data-tool="pen" type="button" data-i18n-title="pen">
+            <svg class="i"><use href="#i-pen"/></svg><span data-i18n="penShort">قلم</span>
+          </button>
+          <button class="tool" data-tool="hl" type="button" data-i18n-title="highlighter">
+            <svg class="i"><use href="#i-hl"/></svg><span data-i18n="hlShort">تظليل</span>
+          </button>
+          <button class="tool" data-tool="eraser" type="button" data-i18n-title="eraser">
+            <svg class="i"><use href="#i-eraser"/></svg><span data-i18n="eraserShort">ممحاة</span>
+          </button>
+          <button class="tool" data-tool="text" type="button" data-i18n-title="textTool">
+            <svg class="i"><use href="#i-text"/></svg><span data-i18n="textShort">كتابة</span>
+          </button>
+          <button class="tool" data-tool="thicken" type="button" data-i18n-title="thickenTool">
+            <svg class="i"><use href="#i-thick"/></svg><span data-i18n="thickenShort">تخنين</span>
+          </button>
+        </div>
+
+        <div class="rail-sep"></div>
+
+        <div class="rail-block">
+          <span class="rail-label" data-i18n="thickness">السماكة</span>
+          <div class="widths" id="widths">
+            <button class="w-dot" data-w="2.2" type="button" aria-label="thin"><i style="width:4px;height:4px"></i></button>
+            <button class="w-dot" data-w="4.2" type="button" aria-label="medium"><i style="width:8px;height:8px"></i></button>
+            <button class="w-dot" data-w="7.4" type="button" aria-label="thick"><i style="width:13px;height:13px"></i></button>
+          </div>
+        </div>
+
+        <div class="rail-block">
+          <span class="rail-label" data-i18n="color">اللون</span>
+          <div class="colors" id="colors">
+            <button class="sw" data-c="#241C2E" style="--c:#241C2E" type="button" aria-label="ink"></button>
+            <button class="sw" data-c="#3B45E8" style="--c:#3B45E8" type="button" aria-label="blue"></button>
+            <button class="sw" data-c="#EF3F2B" style="--c:#EF3F2B" type="button" aria-label="red"></button>
+            <button class="sw" data-c="#0E9E75" style="--c:#0E9E75" type="button" aria-label="green"></button>
+            <button class="sw" data-c="#F2A20C" style="--c:#F2A20C" type="button" aria-label="amber"></button>
+            <button class="sw" data-c="#8B3FD9" style="--c:#8B3FD9" type="button" aria-label="violet"></button>
+            <label class="sw sw-custom" title="Custom colour">
+              <input id="customColor" type="color" value="#241C2E">
+            </label>
+          </div>
+        </div>
+
+        <div class="rail-block fonts-block">
+          <span class="rail-label" data-i18n="font">الخط</span>
+          <div class="fonts" id="fonts">
+            <button class="font-chip active" data-font="plex" type="button" data-i18n="fontPlain">عادي</button>
+            <button class="font-chip" data-font="amiri" type="button" data-i18n="fontNaskh">نسخ</button>
+          </div>
+        </div>
+
+        <div class="rail-sep"></div>
+
+        <div class="rail-group row">
+          <button id="undoBtn" class="tool ghost-tool" type="button" data-i18n-title="undo">
+            <svg class="i"><use href="#i-undo"/></svg>
+          </button>
+          <button id="redoBtn" class="tool ghost-tool" type="button" data-i18n-title="redo">
+            <svg class="i"><use href="#i-redo"/></svg>
+          </button>
+        </div>
+
+        <div class="rail-sep"></div>
+
+        <div class="rail-group col">
+          <button id="quizBtn" class="tool wide" type="button" data-i18n-title="markQuiz">
+            <svg class="i"><use href="#i-quiz"/></svg><span data-i18n="markQuizShort">اختبار</span>
+          </button>
+          <button id="addPageBtn" class="tool wide" type="button" data-i18n-title="addPage">
+            <svg class="i"><use href="#i-plus"/></svg><span data-i18n="addPageShort">صفحة</span>
+          </button>
+          <button id="delPageBtn" class="tool wide danger" type="button" data-i18n-title="deletePage">
+            <svg class="i"><use href="#i-trash"/></svg><span data-i18n="deletePageShort">حذف</span>
+          </button>
+        </div>
+      </aside>
+      <div class="stage">
+        <div class="paper-wrap" id="paperWrap">
+          <div class="paper" id="paper">
+            <canvas id="canvas"></canvas>
+            <div class="edge edge-next" id="edgeNext" aria-hidden="true"></div>
+            <div class="edge edge-prev" id="edgePrev" aria-hidden="true"></div>
+            <div class="quiz-badge hidden" id="quizBadge" data-i18n="quiz">اختبار</div>
+            <textarea id="textInput" class="text-input hidden" rows="1" spellcheck="false"></textarea>
+          </div>
+        </div>
+        <div class="pager">
+          <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous page">
+            <svg class="i"><use href="#i-right"/></svg>
+          </button>
+          <div class="strip" id="strip" role="tablist"></div>
+          <button id="nextBtn" class="nav-btn" type="button" aria-label="Next page">
+            <svg class="i"><use href="#i-left"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ============ NEW LESSON DIALOG ============ -->
+<dialog id="newDialog" class="sheet">
+  <form method="dialog" id="newForm">
+    <div class="sheet-head">
+      <h2 data-i18n="newLessonTitle">درس جديد</h2>
+      <button class="icon-btn close" value="cancel" type="submit" aria-label="Close">
+        <svg class="i"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <label class="field">
+      <span data-i18n="lessonName">اسم الدرس</span>
+      <input id="newTitle" type="text" maxlength="60" autocomplete="off" data-i18n-placeholder="lessonNamePh" placeholder="مثال: النحو — الفاعل">
+    </label>
+
+    <div class="field">
+      <span data-i18n="pageCount">عدد صفحات الدرس</span>
+      <div class="stepper">
+        <button type="button" class="step-btn" id="pagesMinus"><svg class="i"><use href="#i-minus"/></svg></button>
+        <input id="newPages" type="number" min="1" max="40" value="6" inputmode="numeric">
+        <button type="button" class="step-btn" id="pagesPlus"><svg class="i"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="quick-pages" id="quickPages">
+        <button type="button" data-n="4">4</button>
+        <button type="button" data-n="8">8</button>
+        <button type="button" data-n="12">12</button>
+        <button type="button" data-n="20">20</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span data-i18n="pageStyle">نمط الصفحة</span>
+      <div class="rule-picker" id="rulePicker">
+        <button type="button" data-rule="ruled" class="rule-opt active"><span class="rule-prev ruled"></span><span data-i18n="ruled">مسطر</span></button>
+        <button type="button" data-rule="grid" class="rule-opt"><span class="rule-prev grid"></span><span data-i18n="grid">مربعات</span></button>
+        <button type="button" data-rule="blank" class="rule-opt"><span class="rule-prev blank"></span><span data-i18n="blank">فارغ</span></button>
+      </div>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="ghost" value="cancel" type="submit" data-i18n="cancel">إلغاء</button>
+      <button class="primary" value="create" type="submit" id="createBtn" data-i18n="create">ابدأ الدرس</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ EXPORT DIALOG ============ -->
+<dialog id="exportDialog" class="sheet">
+  <div class="sheet-head">
+    <h2 data-i18n="exportTitle">تصدير الدرس</h2>
+    <button class="icon-btn close" id="exportClose" type="button" aria-label="Close">
+      <svg class="i"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <div class="export-options" id="exportOptions">
+    <label class="export-card selected">
+      <input type="radio" name="expfmt" value="pdf" checked>
+      <svg class="i big"><use href="#i-book"/></svg>
+      <div>
+        <strong data-i18n="booklet">كتيّب PDF</strong>
+        <p class="muted" data-i18n="bookletDesc">غلاف + كل الصفحات بجودة طباعة، مع علامة على صفحات الاختبار.</p>
+      </div>
+    </label>
+    <label class="export-card">
+      <input type="radio" name="expfmt" value="zip">
+      <svg class="i big"><use href="#i-box"/></svg>
+      <div>
+        <strong data-i18n="package">حزمة كاملة (ZIP)</strong>
+        <p class="muted" data-i18n="packageDesc">الكتيّب + كل صفحة صورة PNG + ملف البيانات للرجوع للدرس لاحقًا.</p>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-row">
+    <label class="check"><input type="checkbox" id="optCover" checked><span data-i18n="withCover">صفحة غلاف</span></label>
+    <label class="check"><input type="checkbox" id="optNumbers" checked><span data-i18n="withNumbers">أرقام الصفحات</span></label>
+  </div>
+
+  <p class="muted small-note" id="exportSummary"></p>
+
+  <div class="sheet-actions">
+    <button class="ghost" id="exportCancel" type="button" data-i18n="cancel">إلغاء</button>
+    <button class="primary" id="exportGo" type="button">
+      <svg class="i"><use href="#i-export"/></svg><span data-i18n="download">تنزيل</span>
+    </button>
+  </div>
+</dialog>
+
+<div id="busy" class="busy hidden" role="status">
+  <div class="busy-box">
+    <div class="spinner"></div>
+    <p id="busyText" data-i18n="exporting">جارٍ التصدير…</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="export.js"></script>
+</body>
+</html>
